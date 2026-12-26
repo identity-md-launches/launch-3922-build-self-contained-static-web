@@ -1,0 +1,42 @@
+{
+  "schema": "ein-sound-theme/1",
+  "name": "Every Word a Window - Every world a welcome",
+  "clock": {
+    "schema": "ein-clock/1",
+    "numerator": 10,
+    "denominator": 27,
+    "loopBeats": 12,
+    "speed": 1
+  },
+  "rootCents": 400,
+  "scale": "pentatonic",
+  "epoch": 0,
+  "boardEnabled": true,
+  "layers": [
+    {
+      "id": "line-3",
+      "name": "Every world a welcome",
+      "voice": "bell",
+      "gain": 0.065,
+      "pan": 0.09,
+      "octave": 0,
+      "detuneCents": 0,
+      "pulses": 7,
+      "rotation": 4,
+      "melody": [
+        2,
+        2,
+        5,
+        1,
+        0,
+        2,
+        1,
+        2
+      ],
+      "direction": "forward",
+      "durationBeats": 1.1,
+      "respond": false,
+      "muted": false
+    }
+  ]
+}

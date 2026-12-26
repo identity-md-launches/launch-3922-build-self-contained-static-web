@@ -1,0 +1,42 @@
+{
+  "schema": "ein-sound-theme/1",
+  "name": "Every Word a Window - Every welcome a word",
+  "clock": {
+    "schema": "ein-clock/1",
+    "numerator": 10,
+    "denominator": 27,
+    "loopBeats": 12,
+    "speed": 1
+  },
+  "rootCents": 700,
+  "scale": "pentatonic",
+  "epoch": 0,
+  "boardEnabled": true,
+  "layers": [
+    {
+      "id": "line-4",
+      "name": "Every welcome a word",
+      "voice": "pad",
+      "gain": 0.065,
+      "pan": 0.27,
+      "octave": 0,
+      "detuneCents": 0,
+      "pulses": 6,
+      "rotation": 6,
+      "melody": [
+        2,
+        2,
+        5,
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "direction": "forward",
+      "durationBeats": 2.4,
+      "respond": false,
+      "muted": false
+    }
+  ]
+}

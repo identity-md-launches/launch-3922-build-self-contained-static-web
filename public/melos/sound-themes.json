@@ -1,0 +1,188 @@
+[
+  {
+    "cue": 0,
+    "beat": 0,
+    "text": "Every word a window",
+    "theme": {
+      "schema": "ein-sound-theme/1",
+      "name": "Every Word a Window · Every word a window",
+      "clock": {
+        "schema": "ein-clock/1",
+        "numerator": 10,
+        "denominator": 27,
+        "loopBeats": 12,
+        "speed": 1
+      },
+      "rootCents": 0,
+      "scale": "pentatonic",
+      "epoch": 0,
+      "boardEnabled": true,
+      "layers": [
+        {
+          "id": "line-1",
+          "name": "Every word a window",
+          "voice": "glass",
+          "gain": 0.065,
+          "pan": -0.27,
+          "octave": 0,
+          "detuneCents": 0,
+          "pulses": 6,
+          "rotation": 0,
+          "melody": [
+            2,
+            2,
+            5,
+            1,
+            0,
+            4,
+            1
+          ],
+          "direction": "forward",
+          "durationBeats": 1.1,
+          "respond": false,
+          "muted": false
+        }
+      ]
+    }
+  },
+  {
+    "cue": 1,
+    "beat": 16,
+    "text": "Every window a world",
+    "theme": {
+      "schema": "ein-sound-theme/1",
+      "name": "Every Word a Window · Every window a world",
+      "clock": {
+        "schema": "ein-clock/1",
+        "numerator": 10,
+        "denominator": 27,
+        "loopBeats": 12,
+        "speed": 1
+      },
+      "rootCents": 200,
+      "scale": "pentatonic",
+      "epoch": 0,
+      "boardEnabled": true,
+      "layers": [
+        {
+          "id": "line-2",
+          "name": "Every window a world",
+          "voice": "kalimba",
+          "gain": 0.065,
+          "pan": -0.09,
+          "octave": 0,
+          "detuneCents": 0,
+          "pulses": 7,
+          "rotation": 2,
+          "melody": [
+            2,
+            2,
+            5,
+            4,
+            1,
+            0,
+            1
+          ],
+          "direction": "forward",
+          "durationBeats": 1.1,
+          "respond": false,
+          "muted": false
+        }
+      ]
+    }
+  },
+  {
+    "cue": 2,
+    "beat": 32,
+    "text": "Every world a welcome",
+    "theme": {
+      "schema": "ein-sound-theme/1",
+      "name": "Every Word a Window · Every world a welcome",
+      "clock": {
+        "schema": "ein-clock/1",
+        "numerator": 10,
+        "denominator": 27,
+        "loopBeats": 12,
+        "speed": 1
+      },
+      "rootCents": 400,
+      "scale": "pentatonic",
+      "epoch": 0,
+      "boardEnabled": true,
+      "layers": [
+        {
+          "id": "line-3",
+          "name": "Every world a welcome",
+          "voice": "bell",
+          "gain": 0.065,
+          "pan": 0.09,
+          "octave": 0,
+          "detuneCents": 0,
+          "pulses": 7,
+          "rotation": 4,
+          "melody": [
+            2,
+            2,
+            5,
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "direction": "forward",
+          "durationBeats": 1.1,
+          "respond": false,
+          "muted": false
+        }
+      ]
+    }
+  },
+  {
+    "cue": 3,
+    "beat": 48,
+    "text": "Every welcome a word",
+    "theme": {
+      "schema": "ein-sound-theme/1",
+      "name": "Every Word a Window · Every welcome a word",
+      "clock": {
+        "schema": "ein-clock/1",
+        "numerator": 10,
+        "denominator": 27,
+        "loopBeats": 12,
+        "speed": 1
+      },
+      "rootCents": 700,
+      "scale": "pentatonic",
+      "epoch": 0,
+      "boardEnabled": true,
+      "layers": [
+        {
+          "id": "line-4",
+          "name": "Every welcome a word",
+          "voice": "pad",
+          "gain": 0.065,
+          "pan": 0.27,
+          "octave": 0,
+          "detuneCents": 0,
+          "pulses": 6,
+          "rotation": 6,
+          "melody": [
+            2,
+            2,
+            5,
+            2,
+            1,
+            2,
+            0,
+            1
+          ],
+          "direction": "forward",
+          "durationBeats": 2.4,
+          "respond": false,
+          "muted": false
+        }
+      ]
+    }
+  }
+]

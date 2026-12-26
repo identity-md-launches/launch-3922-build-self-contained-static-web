@@ -1,0 +1,41 @@
+{
+  "schema": "ein-sound-theme/1",
+  "name": "Every Word a Window - Every window a world",
+  "clock": {
+    "schema": "ein-clock/1",
+    "numerator": 10,
+    "denominator": 27,
+    "loopBeats": 12,
+    "speed": 1
+  },
+  "rootCents": 200,
+  "scale": "pentatonic",
+  "epoch": 0,
+  "boardEnabled": true,
+  "layers": [
+    {
+      "id": "line-2",
+      "name": "Every window a world",
+      "voice": "kalimba",
+      "gain": 0.065,
+      "pan": -0.09,
+      "octave": 0,
+      "detuneCents": 0,
+      "pulses": 7,
+      "rotation": 2,
+      "melody": [
+        2,
+        2,
+        5,
+        4,
+        1,
+        0,
+        1
+      ],
+      "direction": "forward",
+      "durationBeats": 1.1,
+      "respond": false,
+      "muted": false
+    }
+  ]
+}

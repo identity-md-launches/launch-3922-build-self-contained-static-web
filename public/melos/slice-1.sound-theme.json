@@ -1,0 +1,41 @@
+{
+  "schema": "ein-sound-theme/1",
+  "name": "Every Word a Window - Every word a window",
+  "clock": {
+    "schema": "ein-clock/1",
+    "numerator": 10,
+    "denominator": 27,
+    "loopBeats": 12,
+    "speed": 1
+  },
+  "rootCents": 0,
+  "scale": "pentatonic",
+  "epoch": 0,
+  "boardEnabled": true,
+  "layers": [
+    {
+      "id": "line-1",
+      "name": "Every word a window",
+      "voice": "glass",
+      "gain": 0.065,
+      "pan": -0.27,
+      "octave": 0,
+      "detuneCents": 0,
+      "pulses": 6,
+      "rotation": 0,
+      "melody": [
+        2,
+        2,
+        5,
+        1,
+        0,
+        4,
+        1
+      ],
+      "direction": "forward",
+      "durationBeats": 1.1,
+      "respond": false,
+      "muted": false
+    }
+  ]
+}
