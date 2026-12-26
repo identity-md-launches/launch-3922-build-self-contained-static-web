@@ -150,7 +150,7 @@ footer p { color: var(--ink-2); }
 .phrases li:first-child { border: 0; }
 .phrases .tool { align-self: start; grid-row: span 2; }
 .phrase-text { font-weight: 700; }
-.phrases li[data-active] .tool { background: var(--ink); color: var(--paper); }
+.phrases li[data-active] .tool { background: var(--emerald); color: #fff; }
 .meta::first-letter { text-transform: uppercase; }
 .phrase-actions { display: flex; gap: 20px; font-size: var(--t-small); }
 
@@ -253,7 +253,8 @@ footer p { color: var(--ink-2); }
   .sheet { width: 100%; max-width: none; margin: auto 0 0; border-inline: 0; border-block-end: 0; box-shadow: none; }
   .sheet-in { padding-block-end: calc(16px + env(safe-area-inset-bottom)); }
 }
-@media (max-width: 374px) {
+/* The buttons and the longest readout, a ten-minute song while it prepares, need about 455px in a wide system font. */
+@media (max-width: 480px) {
   .buttons { flex-wrap: wrap; }
   .readout { order: 1; flex-basis: 100%; margin: 4px 0 0; }
   .readout span { display: inline; margin-inline-start: 12px; }

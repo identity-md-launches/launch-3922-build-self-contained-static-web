@@ -302,7 +302,7 @@ function EarningsCard({ live }: { live: boolean }) {
   const w = useWallet();
   const net = NETWORKS[w.network];
   const { state, run, busy } = useTx();
-  const { data } = useReadContracts({
+  const { data, isError, refetch, isFetching } = useReadContracts({
     allowFailure: false,
     query: { enabled: live && !!w.account },
     contracts: [
@@ -321,8 +321,8 @@ function EarningsCard({ live }: { live: boolean }) {
       () => `${formatEther(amount)} ETH is in your wallet.`,
     );
   const rows = [
-    { label: "From mints", address: net.nft, amount: data?.[0] },
-    { label: "From attached cells", address: net.binder, amount: data?.[1] },
+    { label: "From mints", address: net.nft, amount: isError ? undefined : data?.[0] },
+    { label: "From attached cells", address: net.binder, amount: isError ? undefined : data?.[1] },
   ];
   return (
     <div className="panel">
@@ -333,7 +333,7 @@ function EarningsCard({ live }: { live: boolean }) {
           <li key={r.label}>
             <div>
               <p>{r.label}</p>
-              <p className="amount">{!w.account ? "Not connected" : r.amount === undefined ? "Reading" : `${formatEther(r.amount)} ETH`}</p>
+              <p className="amount">{!w.account ? "Not connected" : isError ? "Unable to read" : r.amount === undefined ? "Reading" : `${formatEther(r.amount)} ETH`}</p>
             </div>
             <button
               type="button"
@@ -347,6 +347,11 @@ function EarningsCard({ live }: { live: boolean }) {
           </li>
         ))}
       </ul>
+      {isError && (
+        <p className="tx" data-step="error" role="alert">
+          Unable to reach {net.name}. <button type="button" className="link" onClick={() => void refetch()} disabled={isFetching}>Read again</button>
+        </p>
+      )}
       {(!w.account || w.wrongNetwork) && <Gate quiet>{null}</Gate>}
       <TxNote state={state} />
     </div>

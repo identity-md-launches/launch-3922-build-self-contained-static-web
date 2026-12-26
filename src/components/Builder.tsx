@@ -10,10 +10,10 @@ import { Icon } from "./icons";
 import { PhraseList } from "./PhraseList";
 import { Stage } from "./Stage";
 
-const EXAMPLE = `[00:00.00]Rain writes on glass
-[00:05.93]Glass remembers the light
-[00:11.85]Light learns our names
-[00:17.78]Names return as rain`;
+const EXAMPLE = `Rain writes on glass
+Glass remembers the light
+Light learns our names
+Names return as rain`;
 
 type SourceKind = "lyrics" | "file" | "url";
 const SOURCES: { id: SourceKind; label: string }[] = [
@@ -140,6 +140,7 @@ export function Builder({ mint, onScore, onMint }: {
         source: media?.source ?? { kind: "lyric-synthesis", uri: `${name}.score.json` },
         mint,
         role: made.measured ? "audio-section" : undefined,
+        prefix: `${name}.`,
       }),
     [made, media, mint, name],
   );
@@ -230,7 +231,7 @@ export function Builder({ mint, onScore, onMint }: {
             </div>
             <textarea id={`${id}-lyrics`} rows={7} value={lyrics} onChange={(e) => setLyrics(e.target.value)} aria-describedby={`${id}-hint`} spellCheck={false} />
             <p className="hint" id={`${id}-hint`}>
-              {kind === "lyrics" ? "LRC times are kept. Lines without times get 16 beats each." : "LRC times are kept. Lines without times share the audio equally. Leave this empty to make cells from the sound."}
+              {kind === "lyrics" ? "LRC times are kept. Lines without times follow, 16 beats each." : "LRC times are kept. Lines without times share the rest of the audio equally. Leave this empty to make cells from the sound."}
             </p>
           </div>
         </div>

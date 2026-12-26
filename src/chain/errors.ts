@@ -32,6 +32,7 @@ export function explain(e: unknown, network: string) {
   }
   const text = e instanceof BaseError ? `${e.shortMessage} ${e.details ?? ""}` : e instanceof Error ? e.message : String(e);
   if (/user rejected|user denied|rejected the request/i.test(text)) return "You declined the request in your wallet. Nothing was sent.";
+  if (/provider not found/i.test(text)) return "No wallet extension found in this browser. Install one, then reload this page.";
   if (/insufficient funds|exceeds the balance/i.test(text)) return `This wallet needs more ETH on ${network} to cover the fee and gas.`;
   if (/timed out|failed to fetch|http request failed|fetch failed/i.test(text)) return `Unable to reach ${network}. Check your connection and try again.`;
   return e instanceof BaseError ? e.shortMessage : text.slice(0, 200);

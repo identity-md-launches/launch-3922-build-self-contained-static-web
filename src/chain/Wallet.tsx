@@ -52,7 +52,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     },
     [ask, chainId, isConnected],
   );
-  const openConnect = useCallback(() => sheet.current?.showModal(), []);
+  const [, setOpened] = useState(0);
+  const openConnect = useCallback(() => {
+    setOpened((n) => n + 1); // Lists again: an extension may have arrived after the page rendered.
+    sheet.current?.showModal();
+  }, []);
 
   const value = useMemo<WalletContext>(
     () => ({
@@ -87,8 +91,11 @@ function ConnectSheet({ sheet, connected }: { sheet: React.RefObject<HTMLDialogE
 
   const named = connectors.some((c) => c.type === "injected" && c.id !== "injected");
   const listed = [...connectors.filter((c) => c.type === "injected"), ...connectors.filter((c) => c.type !== "injected")]
-    .filter((c) => !(c.id === "injected" && named))
+    .filter((c) => !(c.id === "injected" && (named || !(window as { ethereum?: unknown }).ethereum)))
     .filter((c) => !mobile || c.type !== "injected");
+  const hint = mobile || listed.some((c) => c.type === "injected")
+    ? "Playing and building never need a wallet."
+    : "No wallet extension found in this browser. Install one and reload, or use Coinbase Wallet. Playing and building never need a wallet.";
   const label = (c: Connector) =>
     c.id === "injected" ? "Browser wallet" : c.id === "coinbaseWalletSDK" && mobile ? "Coinbase Smart Wallet" : c.name;
   const icon = (c: Connector) => c.icon ?? mark(WALLET_ICONS[c.id]);
@@ -125,7 +132,7 @@ function ConnectSheet({ sheet, connected }: { sheet: React.RefObject<HTMLDialogE
             <span>{label(c)}{isPending && variables?.connector === c ? ", waiting for approval" : ""}</span>
           </button>
         ))}
-        <p className="hint" role="status">{note ?? "Playing and building never need a wallet."}</p>
+        <p className="hint" role="status">{note ?? hint}</p>
       </div>
     </dialog>
   );

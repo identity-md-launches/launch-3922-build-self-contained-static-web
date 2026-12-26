@@ -25,6 +25,10 @@ describe("parity with Melos's published files", () => {
     const made = makeScaffold({ score: rebuild(), artist: { name: "Melos", place: "Delta/12461" }, source: { kind: "reference-render", uri: "Lyric-Cells.mp4" }, mint: SEPOLIA });
     expect(made).toEqual(json("scaffold.json"));
   });
+  it("points each recipe at the prefixed file the builder saves", () => {
+    const made = makeScaffold({ score: rebuild(), artist: { name: "Me", place: null }, source: { kind: "lyric-synthesis", uri: "x" }, mint: SEPOLIA, prefix: "rain-round." });
+    expect(made.slices.map((s) => s.mint.recipe)).toEqual([1, 2, 3, 4].map((n) => `rain-round.slice-${n}.sound-theme.json`));
+  });
   it("rebuilds sound-themes.json and every slice file", () => {
     const score = rebuild();
     expect(score.themes).toEqual(json("sound-themes.json"));
@@ -45,6 +49,14 @@ describe("lyrics", () => {
     expect(parseLyrics("a\nb").cues.map((c) => c.endBeat)).toEqual([16, 32]);
     expect(parseLyrics("a\nb", 100).cues.map((c) => c.endBeat)).toEqual([135, 270]);
     expect(parseLyrics("a\nb", Infinity).cues.map((c) => c.endBeat)).toEqual([16, 32]);
+  });
+  it("keeps untimed lines after the timed ones, in order", () => {
+    const span = (text: string, seconds?: number) => parseLyrics(text, seconds).cues.map((c) => [c.text, c.startBeat, c.endBeat]);
+    expect(span("a\n[00:00.00]one\nb\n[00:10.00]two")).toEqual([["one", 0, 27], ["two", 27, 43], ["a", 43, 59], ["b", 59, 75]]);
+    // With audio they share what is left of it, so none of them falls after the sound ends.
+    expect(span("[00:00.00]one\n[00:10.00]two\nb", 30)).toEqual([["one", 0, 27], ["two", 27, 54], ["b", 54, 81]]);
+    // An empty timed line ends the last one, and the rest starts there.
+    expect(span("[00:00.00]one\n[00:10.00]\nb\nc", 30)).toEqual([["one", 0, 27], ["b", 27, 54], ["c", 54, 81]]);
   });
   it("shares a long line across four cells without losing a word", () => {
     const line = "I walk the long line home tonight alone again";

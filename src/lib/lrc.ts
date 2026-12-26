@@ -12,7 +12,8 @@ const STAMP = /\[(\d{1,3}):(\d{1,2}(?:[.:]\d{1,3})?)\]/g;
 
 /**
  * Reads LRC or plain lines. Timed lines keep their times. Plain lines get sixteen beats each, or an
- * equal share of the audio when its length is known.
+ * equal share of the audio when its length is known. When both are present the plain lines follow the
+ * last timed one, in order; with audio, those lines share what is left of it.
  */
 export function parseLyrics(text: string, audioSeconds?: number): ParsedLyrics {
   const known = audioSeconds && Number.isFinite(audioSeconds) ? audioSeconds : undefined;
@@ -50,6 +51,21 @@ export function parseLyrics(text: string, audioSeconds?: number): ParsedLyrics {
       if (cues.length && cues[cues.length - 1].startBeat === startBeat) return;
       cues.push({ text: row.text, startBeat, endBeat });
     });
+    if (plain.length) {
+      const last = cues[cues.length - 1];
+      const open = last && !rows.some((r) => beatOf(r.at) > last.startBeat); // Nothing times the end of the last line.
+      let from = last?.endBeat ?? 0;
+      let each = PHRASE_BEATS;
+      if (known) {
+        const start = open ? last.startBeat : from;
+        const share = (beatOf(known) - start) / (plain.length + (open ? 1 : 0));
+        if (share > 0) {
+          each = share;
+          if (open) from = last.endBeat = start + share;
+        }
+      }
+      plain.forEach((t, i) => cues.push({ text: t, startBeat: from + i * each, endBeat: from + (i + 1) * each }));
+    }
     return { ...base, cues, timed: true };
   }
   const each = known ? beatOf(known) / Math.max(1, plain.length) : PHRASE_BEATS;

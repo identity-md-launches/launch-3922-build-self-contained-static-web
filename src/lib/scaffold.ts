@@ -19,8 +19,10 @@ export function makeScaffold(input: {
   source: ScaffoldSource;
   mint: MintTarget;
   role?: string;
+  /** Put before each recipe's file name, to match the names the theme files are saved under. */
+  prefix?: string;
 }) {
-  const { score, artist, source, mint } = input;
+  const { score, artist, source, mint, prefix = "" } = input;
   return {
     schema: "ein-output-scaffold/1" as const,
     title: score.title,
@@ -65,7 +67,7 @@ export function makeScaffold(input: {
           chain: `eip155:${mint.chainId}`,
           contract: mint.contract,
           compose: "https://planes-sound.imd.site/#compose",
-          recipe: `${id}.sound-theme.json`,
+          recipe: `${prefix}${id}.sound-theme.json`,
           name: mintableName(score.title, line.text),
           displayName: `${score.title} · ${line.text}`,
         },

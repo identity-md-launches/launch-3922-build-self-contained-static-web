@@ -11,7 +11,7 @@ npm ci              # exact versions from package-lock.json
 npm run dev         # work on it, with live reload
 npm run build       # typecheck, then write dist/
 npm run preview     # serve dist/ locally
-npm test            # 11 unit tests, including parity with Melos's published files
+npm test            # 13 unit tests, including parity with Melos's published files
 ```
 
 `dist/` is the finished site. Every asset address is relative, so it works at a domain root, a subpath or an IPFS gateway. It must be served over HTTP(S); browsers block module scripts from `file://`.
@@ -33,11 +33,11 @@ To redraw the card, build, then run `PLAYWRIGHT=/path/to/playwright/index.mjs no
 
 | Source | Cells come from |
 | --- | --- |
-| Lyrics, typed or from an LRC file | Words. LRC times are kept; untimed lines get 16 beats each |
+| Lyrics, typed or from an LRC file | Words. LRC times are kept; untimed lines follow, 16 beats each |
 | Local audio file | Lyrics if you add them, otherwise loudness and brightness measured from the file |
 | Direct stream address | Lyrics if you add them, otherwise equal sections of time |
 
-Each phrase has up to four cells, so four phrases make sixteen. Longer lines share their words across the four, and longer songs page through four phrases at a time. Exports: one `ein-output-scaffold/1` file, one `ein-sound-theme/1` file per phrase, all themes together, and the score. Audio without lyrics uses the semantic role `audio-section` instead of `lyric-cue`.
+Each phrase has up to four cells, so four phrases make sixteen. Longer lines share their words across the four, and longer songs page through four phrases at a time. Exports: one `ein-output-scaffold/1` file, one `ein-sound-theme/1` file per phrase, all themes together, and the score. Each slice's `mint.recipe` in the scaffold is the name its theme file is saved under. Audio without lyrics uses the semantic role `audio-section` instead of `lyric-cue`.
 
 **Mint and bind.** One Connect control finds browser wallets by EIP-6963, opens the page inside MetaMask, Coinbase Wallet or Phantom on a phone, and offers Coinbase Smart Wallet. Every transaction is simulated first, so a refusal is explained before the wallet opens.
 

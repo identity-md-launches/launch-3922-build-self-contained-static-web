@@ -25,6 +25,9 @@ export function audioContext() {
 
 let current: Transport | null = null;
 
+/** A phrase's end beat is also the next phrase's first, so a phrase played alone stops this far inside. */
+const INSIDE = 0.001;
+
 export abstract class Transport {
   state: TransportState = { playing: false, loading: false, loop: true, muted: false, started: false, duration: 0, error: null };
   protected analyser: AnalyserNode | null = null;
@@ -84,7 +87,7 @@ export class SynthTransport extends Transport {
     const ctx = audioContext();
     const heard = Math.max(0, ctx.currentTime - this.startedAt - (ctx.outputLatency || 0));
     const at = this.offset + heard;
-    if (this.until !== null) return Math.min(at, this.until);
+    if (this.until !== null) return Math.min(at, this.until - INSIDE);
     return this.state.loop ? at % this.state.duration : Math.min(at, this.state.duration);
   }
 
@@ -125,7 +128,7 @@ export class SynthTransport extends Transport {
       if (this.node !== node) return;
       const end = this.until;
       this.node = null;
-      this.offset = end ?? 0;
+      this.offset = end === null ? 0 : Math.max(0, end - INSIDE);
       this.until = null;
       this.set({ playing: false, started: end !== null });
     };
@@ -187,14 +190,22 @@ export class MediaTransport extends Transport {
     this.el.loop = true;
     this.el.addEventListener("play", () => this.set({ playing: true, started: true, error: null }));
     this.el.addEventListener("pause", () => this.set({ playing: false }));
-    this.el.addEventListener("ended", () => this.set({ playing: false, started: false }));
+    this.el.addEventListener("ended", () => (this.until === null ? this.set({ playing: false, started: false }) : this.endPhrase()));
     this.el.addEventListener("durationchange", () => this.set({ duration: this.el.duration || 0 }));
     this.el.addEventListener("timeupdate", () => {
-      if (this.until !== null && this.el.currentTime >= this.until) {
-        this.until = null;
-        this.el.pause();
-      }
+      if (this.until !== null && this.el.currentTime >= this.until) this.endPhrase();
     });
+  }
+
+  /** While one phrase plays the element must not loop, or the last phrase would run into the first. */
+  private limit(until: number | null) {
+    this.until = until;
+    this.el.loop = this.state.loop && until === null;
+  }
+  private endPhrase() {
+    this.el.currentTime = Math.max(0, this.until! - 0.05); // Back inside the phrase that was played.
+    this.limit(null);
+    this.el.pause();
   }
 
   private attempt(cors: boolean) {
@@ -234,7 +245,7 @@ export class MediaTransport extends Transport {
   }
 
   get time() {
-    return this.el.currentTime;
+    return this.until === null ? this.el.currentTime : Math.min(this.el.currentTime, this.until - INSIDE);
   }
   async play(from?: number, until?: number) {
     this.claim();
@@ -249,8 +260,9 @@ export class MediaTransport extends Transport {
         this.wired = true;
       }
     }
-    this.until = until ?? null;
-    if (from !== undefined) this.el.currentTime = from;
+    this.limit(until ?? null);
+    const at = from ?? (this.el.currentTime > this.el.duration - 0.1 ? 0 : undefined);
+    if (at !== undefined) this.el.currentTime = at;
     try {
       await this.el.play();
     } catch (e) {
@@ -258,17 +270,17 @@ export class MediaTransport extends Transport {
     }
   }
   pause() {
-    this.until = null;
+    this.limit(null);
     this.el.pause();
   }
   seek(seconds: number) {
-    this.until = null;
+    this.limit(null);
     this.el.currentTime = seconds;
     this.set({ started: true });
   }
   setLoop(on: boolean) {
-    this.el.loop = on;
     this.set({ loop: on });
+    this.limit(this.until);
   }
   setMuted(on: boolean) {
     this.el.muted = on;
